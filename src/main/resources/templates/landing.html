@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Clínica Santa Helena · Sistema de Información Hospitalaria</title>
+    <meta name="description" content="HIS / ERP clínico de la Clínica Santa Helena IPS: admisiones, urgencias, historia clínica electrónica, laboratorio, farmacia, facturación y hospitalización en una sola plataforma.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/landing.css}">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- ============================================================ NAV -->
+<header class="nav" id="nav" th:fragment="nav">
+    <div class="contenedor nav-in">
+        <a class="marca" th:href="@{/bienvenida}">
+            <span class="marca-logo"><i class="bi bi-heart-pulse-fill"></i></span>
+            <span class="marca-txt"><b>Santa Helena</b><small>Clínica · IPS</small></span>
+        </a>
+        <nav class="nav-links" id="navLinks">
+            <a th:href="@{/bienvenida}" th:classappend="${pagina == 'inicio'} ? 'activo'">Inicio</a>
+            <a th:href="@{/plataforma/modulos}" th:classappend="${pagina == 'modulos'} ? 'activo'">Módulos</a>
+            <a th:href="@{/plataforma/seguridad}" th:classappend="${pagina == 'seguridad'} ? 'activo'">Seguridad</a>
+            <a th:href="@{/bienvenida#recorrido}">Recorrido</a>
+            <a th:href="@{/bienvenida#equipo}">Equipo</a>
+            <a th:href="@{/bienvenida#faq}">Preguntas</a>
+        </nav>
+        <div class="nav-acciones">
+            <a class="btn-link" th:href="@{/registro}">Portal del paciente</a>
+            <a class="btn btn-osc" th:href="@{/login}" th:text="${conSesion} ? 'Ir al tablero' : 'Ingresar'">Ingresar</a>
+            <button class="hamb" id="hamb" aria-label="Abrir menú"><i class="bi bi-list"></i></button>
+        </div>
+    </div>
+</header>
+
+<!-- ============================================================ HERO -->
+<section class="hero">
+    <div class="hero-fondo" aria-hidden="true">
+        <span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span>
+        <div class="rejilla"></div>
+        <svg class="ecg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0 60 H380 L410 60 L430 18 L455 104 L478 40 L494 60 H760 L790 60 L808 30 L830 92 L848 60 H1200"/></svg>
+    </div>
+
+    <div class="contenedor hero-in">
+        <div class="hero-txt">
+            <span class="eyebrow rv"><span class="punto-vivo"></span> Sistema en línea · Bucaramanga, Santander</span>
+            <h1 class="rv d1">La clínica entera,<br><span class="grad">en un solo pulso.</span></h1>
+            <p class="hero-sub rv d2">Admisión, triaje, historia clínica, laboratorio, farmacia, facturación y camas conectados en tiempo real. Cada rol ve lo que necesita y cada acción queda firmada y auditada.</p>
+            <div class="hero-ctas rv d3">
+                <a class="btn btn-prim btn-lg" th:href="@{/login}"><span>Entrar al sistema</span><i class="bi bi-arrow-right"></i></a>
+                <a class="btn btn-vidrio btn-lg" href="#recorrido"><i class="bi bi-play-circle"></i><span>Ver el recorrido</span></a>
+            </div>
+            <div class="hero-mini rv d4">
+                <div><b data-contar="10">10</b><span>roles clínicos</span></div>
+                <div><b data-contar="50">50</b><span>historias de usuario</span></div>
+                <div><b data-contar="3">3</b><span>sprints Scrum</span></div>
+            </div>
+        </div>
+
+        <div class="hero-vis rv d2">
+            <div class="hosp tilt" id="tilt">
+                <!-- Ilustración principal: la clínica -->
+                <svg class="hosp-edificio" viewBox="0 0 600 560" role="img" aria-label="Ilustración del edificio de la Clínica Santa Helena">
+                    <defs>
+                        <clipPath id="formaA"><path d="M96 70 C170 10 300 18 392 40 C480 60 560 120 566 230 C574 352 520 470 410 516 C300 560 150 548 82 470 C20 398 22 300 30 220 C38 150 46 110 96 70 Z"/></clipPath>
+                        <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ccfbf1"/><stop offset=".55" stop-color="#e0f7fa"/><stop offset="1" stop-color="#f0fdfa"/></linearGradient>
+                        <linearGradient id="fachada" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e2ecf2"/></linearGradient>
+                        <linearGradient id="vidrio" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset=".5" stop-color="#38bdf8"/><stop offset="1" stop-color="#0e7490"/></linearGradient>
+                        <linearGradient id="vidrioClaro" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#bae6fd"/><stop offset="1" stop-color="#5eb8d6"/></linearGradient>
+                        <pattern id="ventanas" width="26" height="30" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="20" height="22" rx="2" fill="url(#vidrioClaro)"/><rect x="3" y="4" width="8" height="22" rx="2" fill="#fff" opacity=".35"/></pattern>
+                        <pattern id="ventanasW" width="24" height="28" patternUnits="userSpaceOnUse"><rect x="3" y="4" width="18" height="18" rx="2" fill="url(#vidrioClaro)"/></pattern>
+                    </defs>
+                    <g clip-path="url(#formaA)">
+                        <rect width="600" height="560" fill="url(#cielo)"/>
+                        <circle cx="470" cy="120" r="46" fill="#fef3c7" opacity=".9"/>
+                        <g fill="#fff" opacity=".9" class="nubes">
+                            <path d="M90 140 a22 22 0 0 1 42 -8 a18 18 0 0 1 30 14 a14 14 0 0 1 -4 28 h-62 a17 17 0 0 1 -6 -34z"/>
+                            <path d="M400 190 a18 18 0 0 1 34 -6 a14 14 0 0 1 24 11 a11 11 0 0 1 -3 22 h-50 a14 14 0 0 1 -5 -27z"/>
+                        </g>
+                        <!-- edificios del fondo -->
+                        <rect x="40" y="250" width="70" height="230" fill="#b7e4dd"/>
+                        <rect x="470" y="230" width="90" height="250" fill="#b7e4dd"/>
+                        <rect x="500" y="200" width="40" height="40" fill="#a7d8d0"/>
+                        <!-- ala izquierda -->
+                        <rect x="92" y="282" width="128" height="200" rx="6" fill="url(#fachada)"/>
+                        <rect x="104" y="296" width="104" height="150" fill="url(#ventanasW)"/>
+                                                <rect x="120" y="270" width="72" height="12" rx="3" fill="#cbd5e1"/>
+                        <!-- ala derecha -->
+                        <rect x="384" y="258" width="126" height="224" rx="6" fill="url(#fachada)"/>
+                        <rect x="396" y="272" width="102" height="176" fill="url(#ventanasW)"/>
+                        <ellipse cx="447" cy="252" rx="30" ry="8" fill="#94a3b8"/>
+                        <text x="447" y="256" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#fff">H</text>
+                        <!-- torre principal -->
+                        <rect x="196" y="150" width="210" height="332" rx="8" fill="url(#fachada)"/>
+                        <rect x="214" y="208" width="174" height="214" rx="4" fill="url(#vidrio)"/>
+                        <rect x="214" y="208" width="174" height="214" fill="url(#ventanas)" opacity=".9"/>
+                        <path d="M214 208 L300 208 L214 330 Z" fill="#fff" opacity=".18"/>
+                        <!-- letrero -->
+                        <rect x="232" y="166" width="138" height="30" rx="8" fill="#0f766e"/>
+                        <text x="301" y="186" text-anchor="middle" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="13" font-weight="800" fill="#fff" letter-spacing="1.5">SANTA HELENA</text>
+                        <!-- cruz -->
+                        <g class="cruz">
+                            <rect x="286" y="104" width="30" height="30" rx="8" fill="#fff" stroke="#0d9488" stroke-width="3"/>
+                            <path d="M301 111 v16 M293 119 h16" stroke="#0d9488" stroke-width="5" stroke-linecap="round"/>
+                            <rect x="298" y="134" width="6" height="16" fill="#0d9488"/>
+                        </g>
+                        <!-- entrada -->
+                        <path d="M236 436 h130 l14 -14 h-158z" fill="#0d9488"/>
+                        <rect x="252" y="436" width="98" height="46" fill="#134e4a"/>
+                        <rect x="258" y="442" width="40" height="40" fill="url(#vidrioClaro)"/>
+                        <rect x="304" y="442" width="40" height="40" fill="url(#vidrioClaro)"/>
+                        <!-- urgencias -->
+                        <rect x="402" y="452" width="72" height="30" fill="#134e4a"/>
+                        <rect x="402" y="436" width="72" height="18" rx="4" fill="#ef4444"/>
+                        <text x="438" y="449" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" font-weight="700" fill="#fff" letter-spacing="1">URGENCIAS</text>
+                        <!-- suelo, jardín y ambulancia -->
+                        <rect x="0" y="480" width="600" height="80" fill="#d7efe9"/>
+                        <rect x="0" y="498" width="600" height="20" fill="#c3e3dc"/>
+                        <g fill="#5eead4" opacity=".8"><ellipse cx="236" cy="484" rx="26" ry="8"/><ellipse cx="370" cy="484" rx="22" ry="7"/></g>
+                        <g class="arboles">
+                            <rect x="70" y="440" width="5" height="42" fill="#5b7f6f"/><circle cx="72" cy="436" r="22" fill="#2dd4bf"/><circle cx="84" cy="448" r="16" fill="#14b8a6"/>
+                            <rect x="170" y="452" width="4" height="30" fill="#5b7f6f"/><circle cx="172" cy="448" r="16" fill="#5eead4"/>
+                            <rect x="520" y="446" width="5" height="36" fill="#5b7f6f"/><circle cx="522" cy="440" r="20" fill="#14b8a6"/><circle cx="508" cy="452" r="13" fill="#2dd4bf"/>
+                        </g>
+                        <g class="ambulancia">
+                            <rect x="300" y="488" width="78" height="30" rx="6" fill="#fff" stroke="#cbd5e1"/>
+                            <path d="M378 494 h14 l12 12 v12 h-26z" fill="#fff" stroke="#cbd5e1"/>
+                            <path d="M382 498 h8 l8 8 h-16z" fill="#7dd3fc"/>
+                            <rect x="300" y="504" width="104" height="4" fill="#ef4444"/>
+                            <path d="M328 494 v12 M322 500 h12" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+                            <rect x="314" y="482" width="12" height="6" rx="2" fill="#ef4444" class="sirena"/>
+                            <circle cx="318" cy="520" r="7" fill="#1f2937"/><circle cx="386" cy="520" r="7" fill="#1f2937"/>
+                            <circle cx="318" cy="520" r="3" fill="#cbd5e1"/><circle cx="386" cy="520" r="3" fill="#cbd5e1"/>
+                        </g>
+                    </g>
+                    <path d="M96 70 C170 10 300 18 392 40 C480 60 560 120 566 230 C574 352 520 470 410 516 C300 560 150 548 82 470 C20 398 22 300 30 220 C38 150 46 110 96 70 Z" fill="none" stroke="#fff" stroke-width="6"/>
+                </svg>
+
+                <!-- Tarjeta secundaria: cuerpo humano -->
+                <div class="hosp-cuerpo">
+                    <svg viewBox="-10 -6 220 272" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="brillo" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#5eead4" stop-opacity=".55"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></radialGradient>
+                            <linearGradient id="piel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99f6e4"/><stop offset="1" stop-color="#14b8a6"/></linearGradient>
+                        </defs>
+                        <circle cx="100" cy="120" r="96" fill="url(#brillo)"/>
+                        <ellipse cx="100" cy="132" rx="78" ry="22" fill="none" stroke="#5eead4" stroke-opacity=".5" stroke-width="1.5" class="orbita"/>
+                        <g fill="url(#piel)" opacity=".95">
+                            <circle cx="100" cy="40" r="16"/>
+                            <rect x="94" y="54" width="12" height="14" rx="4"/>
+                            <path d="M76 72 Q100 64 124 72 L136 78 Q146 82 148 96 L154 148 Q155 156 148 157 Q142 158 141 150 L134 106 L130 150 L132 236 Q132 246 124 246 Q117 246 116 236 L106 160 H94 L84 236 Q83 246 76 246 Q68 246 68 236 L70 150 L66 106 L59 150 Q58 158 52 157 Q45 156 46 148 L52 96 Q54 82 64 78 Z"/>
+                        </g>
+                        <path d="M100 74 v74" stroke="#ccfbf1" stroke-width="2" stroke-dasharray="3 4" opacity=".8"/>
+                        <circle cx="110" cy="100" r="7" fill="#fb7185" class="latido"/>
+                        <circle cx="110" cy="100" r="7" fill="none" stroke="#fb7185" stroke-width="2" class="onda"/>
+                        <g fill="#ccfbf1"><path d="M30 60 h10 M35 55 v10" stroke="#ccfbf1" stroke-width="2.5" stroke-linecap="round"/><path d="M160 196 h12 M166 190 v12" stroke="#ccfbf1" stroke-width="2.5" stroke-linecap="round"/></g>
+                    </svg>
+                </div>
+                <span class="hosp-firma">Tu salud, nuestra prioridad</span>
+            </div>
+
+            <div class="flota f-triaje">
+                <span class="ico rojo"><i class="bi bi-exclamation-triangle-fill"></i></span>
+                <div><b>Triaje II</b><small>Atención en máx. 30 min</small></div>
+            </div>
+            <div class="flota f-vitales">
+                <div class="fv-cab"><span><i class="bi bi-heart-pulse"></i> Frecuencia cardíaca</span><b>124 <small>lpm</small></b></div>
+                <svg viewBox="0 0 180 44"><polyline class="traza" points="0,30 18,30 26,30 32,10 38,40 44,24 52,30 80,30 88,30 94,8 100,42 106,22 114,30 140,30 148,30 154,12 160,38 166,26 180,30"/></svg>
+            </div>
+            <div class="flota f-camas">
+                <div class="anillo" th:style="'--v:' + ${cOcupacion}"><span th:text="${cOcupacion} + '%'">0%</span></div>
+                <div><b>Ocupación</b><small th:text="${cOcupadas} + ' de ' + ${cCamas} + ' camas'">camas</small></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="cinta" aria-hidden="true">
+        <div class="cinta-pista">
+            <span>Resolución 1995 de 1999</span><span>Ley 1581 de 2012</span><span>RIPS en JSON</span><span>Factura electrónica DIAN</span><span>CIE-10</span><span>CUPS</span><span>CUM · INVIMA</span><span>Segundo factor TOTP</span><span>Auditoría inalterable</span><span>Firma SHA-256</span>
+            <span>Resolución 1995 de 1999</span><span>Ley 1581 de 2012</span><span>RIPS en JSON</span><span>Factura electrónica DIAN</span><span>CIE-10</span><span>CUPS</span><span>CUM · INVIMA</span><span>Segundo factor TOTP</span><span>Auditoría inalterable</span><span>Firma SHA-256</span>
+        </div>
+    </div>
+</section>
+
+<!-- ============================================================ CONOZCA LA PLATAFORMA -->
+<section class="seccion contenedor" id="plataforma">
+    <div class="sec-cab rv">
+        <span class="etiqueta">Conozca la plataforma</span>
+        <h2>Todo lo que necesita una clínica, <span class="grad">en un solo lugar</span></h2>
+        <p>Explore en detalle lo que hace el sistema y cómo protege la información de los pacientes.</p>
+    </div>
+    <div class="teaser">
+        <a class="tz rv" th:href="@{/plataforma/modulos}">
+            <span class="tz-ico"><i class="bi bi-grid-1x2-fill"></i></span>
+            <div>
+                <h3>10 módulos, 10 roles</h3>
+                <p>Admisiones, triaje, historia clínica, laboratorio, farmacia, facturación, camas y portal del paciente.</p>
+                <span class="tz-link">Ver los módulos <i class="bi bi-arrow-right"></i></span>
+            </div>
+            <ul class="tz-chips"><li>Mapa del dolor</li><li>Catálogo INVIMA</li><li>Factura con CUFE</li><li>Mapa de camas</li></ul>
+        </a>
+        <a class="tz osc rv d1" th:href="@{/plataforma/seguridad}">
+            <span class="tz-ico"><i class="bi bi-shield-lock-fill"></i></span>
+            <div>
+                <h3>Seguridad y normativa</h3>
+                <p>Segundo factor, registros firmados e inalterables y bitácora de cada acceso a la historia clínica.</p>
+                <span class="tz-link">Ver la seguridad <i class="bi bi-arrow-right"></i></span>
+            </div>
+            <ul class="tz-chips"><li>TOTP</li><li>SHA-256</li><li>Auditoría</li><li>Ley 1581</li></ul>
+        </a>
+    </div>
+</section>
+
+<!-- ============================================================ RECORRIDO -->
+<section class="recorrido" id="recorrido">
+    <div class="contenedor">
+        <div class="sec-cab claro rv">
+            <span class="etiqueta">Del ingreso al alta</span>
+            <h2>El recorrido de un paciente, <span class="grad-claro">sin papeles</span></h2>
+            <p>Cada paso deja la información lista para el siguiente. Las reglas del negocio se cumplen solas.</p>
+        </div>
+        <ol class="linea" id="linea">
+            <li class="paso rv"><span class="n">01</span><i class="bi bi-person-plus"></i><h4>Admisión</h4><p>Recepción registra al paciente y la EPS confirma sus derechos.</p><small>No se permiten historias duplicadas</small></li>
+            <li class="paso rv"><span class="n">02</span><i class="bi bi-thermometer-half"></i><h4>Triaje</h4><p>Enfermería toma signos vitales y clasifica la urgencia.</p><small>Alerta si un signo sale de rango</small></li>
+            <li class="paso rv"><span class="n">03</span><i class="bi bi-clipboard2-pulse"></i><h4>Consulta</h4><p>El médico diagnostica, ordena exámenes y formula.</p><small>Firma electrónica e inalterable</small></li>
+            <li class="paso rv"><span class="n">04</span><i class="bi bi-droplet-half"></i><h4>Laboratorio</h4><p>Se toma la muestra, se procesa y el bacteriólogo valida.</p><small>Valor crítico avisa al médico</small></li>
+            <li class="paso rv"><span class="n">05</span><i class="bi bi-prescription2"></i><h4>Farmacia</h4><p>Se valida la fórmula y se entregan los medicamentos.</p><small>Sin fórmula vigente no hay entrega</small></li>
+            <li class="paso rv"><span class="n">06</span><i class="bi bi-cash-coin"></i><h4>Facturación</h4><p>Todo lo atendido ya está en la cuenta; se factura y se expide el paz y salvo.</p><small>Factura con CUFE y RIPS</small></li>
+            <li class="paso rv"><span class="n">07</span><i class="bi bi-door-open"></i><h4>Alta</h4><p>Con orden médica y paz y salvo, la cama queda libre para limpieza.</p><small>Sin paz y salvo no hay egreso</small></li>
+        </ol>
+    </div>
+</section>
+
+<!-- ============================================================ TECNOLOGÍA -->
+<section class="tec contenedor">
+    <p class="rv">Construido con</p>
+    <div class="tec-fila rv d1">
+        <span><i class="bi bi-filetype-java"></i> Java 17</span>
+        <span><i class="bi bi-flower1"></i> Spring Boot 3</span>
+        <span><i class="bi bi-database-fill"></i> MongoDB Atlas</span>
+        <span><i class="bi bi-filetype-html"></i> Thymeleaf</span>
+        <span><i class="bi bi-box-seam"></i> Docker</span>
+        <span><i class="bi bi-cloud-check"></i> Render</span>
+        <span><i class="bi bi-bank"></i> datos.gov.co</span>
+    </div>
+</section>
+
+<!-- ============================================================ EQUIPO -->
+<section class="seccion contenedor" id="equipo">
+    <div class="sec-cab rv">
+        <span class="etiqueta">Proyecto académico · Scrum</span>
+        <h2>El equipo <span class="grad">detrás del sistema</span></h2>
+        <p>Tres sprints de una semana, 50 historias de usuario y 257 puntos de historia entregados.</p>
+    </div>
+    <div class="equipo">
+        <article class="persona rv"><span class="avatar a1">KC</span><h4>Karol Vanessa Camacho Araque</h4><span class="rol">Scrum Master · Desarrolladora</span></article>
+        <article class="persona rv d1"><span class="avatar a2">JB</span><h4>Juan Diego Bohorquez Orduz</h4><span class="rol">Scrum Master · Desarrollador</span></article>
+        <article class="persona rv d2"><span class="avatar a3">KB</span><h4>Keynner Camilo Bueno Mendoza</h4><span class="rol">Desarrollador</span></article>
+        <article class="persona rv d3"><span class="avatar a4">JB</span><h4>Julian Barney</h4><span class="rol">Product Owner</span></article>
+    </div>
+</section>
+
+<!-- ============================================================ FAQ -->
+<section class="seccion contenedor faq" id="faq">
+    <div class="sec-cab izq rv">
+        <span class="etiqueta">Preguntas frecuentes</span>
+        <h2>Lo que <span class="grad">suelen preguntar</span></h2>
+        <p>¿Algo más? Entre al sistema y explórelo con cualquiera de los usuarios de prueba.</p>
+    </div>
+    <div class="acordeon">
+        <details class="rv" open>
+            <summary>¿Cómo entro a probar el sistema?<i class="bi bi-plus-lg"></i></summary>
+            <p>En la pantalla de ingreso aparecen los usuarios de prueba, uno por cada rol (médico, enfermería, farmacia, facturación…). Todos usan la misma contraseña de demostración.</p>
+        </details>
+        <details class="rv d1">
+            <summary>¿Los pacientes son personas reales?<i class="bi bi-plus-lg"></i></summary>
+            <p>No. Todos los pacientes, diagnósticos y resultados son datos de prueba creados para la demostración del proyecto.</p>
+        </details>
+        <details class="rv d2">
+            <summary>¿Qué puede hacer un paciente en el portal?<i class="bi bi-plus-lg"></i></summary>
+            <p>Crear su cuenta con su documento y fecha de nacimiento, agendar y cancelar citas, ver resultados validados de laboratorio e imprimir sus fórmulas.</p>
+        </details>
+        <details class="rv d3">
+            <summary>¿Se conecta con sistemas del Estado?<i class="bi bi-plus-lg"></i></summary>
+            <p>El catálogo de medicamentos se consulta en vivo en datos.gov.co (INVIMA). La validación de derechos con ADRES y el envío a la DIAN están simulados porque requieren credenciales oficiales.</p>
+        </details>
+    </div>
+</section>
+
+<!-- ============================================================ CTA -->
+<section class="contenedor">
+    <div class="cta rv">
+        <div class="cta-fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span></div>
+        <div class="cta-txt">
+            <h2>Vea la clínica funcionando</h2>
+            <p>Entre como médico, enfermera, farmaceuta o paciente y recorra el sistema completo.</p>
+        </div>
+        <div class="cta-btns">
+            <a class="btn btn-blanco btn-lg" th:href="@{/login}"><span>Entrar al sistema</span><i class="bi bi-arrow-right"></i></a>
+            <a class="btn btn-vidrio-claro btn-lg" th:href="@{/registro}"><i class="bi bi-person-plus"></i><span>Soy paciente</span></a>
+        </div>
+    </div>
+</section>
+
+<footer class="pie" th:fragment="pie">
+    <div class="contenedor pie-in">
+        <div>
+            <a class="marca" th:href="@{/bienvenida}"><span class="marca-logo"><i class="bi bi-heart-pulse-fill"></i></span><span class="marca-txt"><b>Santa Helena</b><small>Clínica · IPS</small></span></a>
+            <p>Sistema de Información Hospitalaria (HIS) · Proyecto de Aplicaciones Empresariales 2026.</p>
+        </div>
+        <div class="pie-col"><b>Plataforma</b><a th:href="@{/plataforma/modulos}">Módulos</a><a th:href="@{/plataforma/seguridad}">Seguridad</a><a th:href="@{/bienvenida#recorrido}">Recorrido</a></div>
+        <div class="pie-col"><b>Acceso</b><a th:href="@{/login}">Ingresar</a><a th:href="@{/registro}">Crear cuenta de paciente</a></div>
+        <div class="pie-col"><b>Sede</b><span>Bucaramanga, Santander</span><span>Colombia</span></div>
+    </div>
+    <div class="contenedor pie-fin"><span>© 2026 Clínica Santa Helena IPS · Datos de demostración</span><span>Hecho con <i class="bi bi-heart-fill"></i> en Santander</span></div>
+</footer>
+
+<script th:src="@{/js/landing.js}"></script>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<!-- Encabezado del paciente: identificación, aseguramiento y alergias siempre visibles -->
+<div th:fragment="banner(p)" class="banner">
+    <div class="foto"><i class="bi" th:classappend="${p.sexo == 'F'} ? 'bi-person-standing-dress' : 'bi-person-standing'"></i></div>
+    <div class="datos">
+        <div class="nombre">
+            <span th:text="${p.nombreCompleto()}">Nombre</span>
+            <span class="chip rojo" th:if="${p.noIdentificado}"><i class="bi bi-question-circle"></i> NO IDENTIFICADO</span>
+        </div>
+        <div class="fila">
+            <span><b th:text="${p.documentoTexto()}">CC 123</b></span>
+            <span>Historia <b th:text="${p.numeroHistoria}">HC-000001</b></span>
+            <span><b th:text="${p.edadTexto()}">30 años</b> · <span th:text="${p.sexoTexto()}">F</span></span>
+            <span th:if="${p.fechaNacimiento != null}">Nac. <b th:text="${#temporals.format(p.fechaNacimiento, 'dd/MM/yyyy')}">01/01/1990</b></span>
+        </div>
+        <div class="fila">
+            <span>EPS <b th:text="${p.epsNombre != null ? p.epsNombre : 'Particular'}">EPS</b></span>
+            <span th:if="${p.regimen != null}">Régimen <b th:text="${p.regimen}">CONTRIBUTIVO</b></span>
+            <span>Derechos <span class="estado" th:classappend="${'e-' + (p.derechosEstado != null ? #strings.replace(p.derechosEstado, ' ', '_') : 'NO_VERIFICABLE')}"
+                                 th:text="${p.derechosEstado != null ? p.derechosEstado : 'SIN CONSULTAR'}">ACTIVO</span></span>
+            <span th:if="${p.telefono != null}"><i class="bi bi-telephone"></i> <span th:text="${p.telefono}">300</span></span>
+            <span th:if="${p.acompananteNombre != null}">Acudiente <b th:text="${p.acompananteNombre + (p.acompananteParentesco != null ? ' (' + p.acompananteParentesco + ')' : '')}">Madre</b></span>
+        </div>
+    </div>
+    <div class="alergias" th:classappend="${p.tieneAlergias()} ? 'si'">
+        <div class="t"><i class="bi" th:classappend="${p.tieneAlergias()} ? 'bi-exclamation-triangle-fill' : 'bi-check-circle'"></i> Alergias</div>
+        <div class="v" th:text="${p.alergiasTexto()}">No refiere</div>
+    </div>
+</div>
+
+<!-- Etiqueta de triaje con colores de la Resolución 5596 de 2015 -->
+<span th:fragment="triaje(n)" class="triaje" th:classappend="${n == null ? 't0' : 't' + n}"
+      th:text="${n == null ? '—' : { '', 'I', 'II', 'III', 'IV', 'V' }[n]}">II</span>
+
+<span th:fragment="estado(e)" class="estado" th:classappend="${'e-' + e}" th:text="${#strings.replace(e, '_', ' ')}">ESTADO</span>
+
+<div th:fragment="vacio(texto)" class="vacio"><i class="bi bi-inbox"></i><span th:text="${texto}">Sin registros</span></div>
+
+<!-- Membrete para documentos imprimibles -->
+<div th:fragment="membrete(titulo)" class="membrete">
+    <span class="logo"><i class="bi bi-hospital"></i></span>
+    <div>
+        <div class="inst" th:text="${cfg.razonSocial}">Clínica</div>
+        <div th:text="${'NIT ' + cfg.nit + ' · Código de habilitación ' + cfg.codigoHabilitacion}">NIT</div>
+        <div th:text="${cfg.ciudad}">Ciudad</div>
+    </div>
+    <div class="der">
+        <b th:text="${titulo}">Documento</b><br>
+        <span th:text="${'Impreso: ' + #temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm')}">fecha</span>
+    </div>
+</div>
+
+<div th:fragment="barraDoc(volver)" class="barra-doc">
+    <a class="btn chico" th:href="@{${volver}}"><i class="bi bi-arrow-left"></i> Volver</a>
+    <span>Vista de impresión</span>
+    <span class="der"><button type="button" class="btn chico primario" data-imprimir><i class="bi bi-printer"></i> Imprimir / Guardar PDF</button></span>
+</div>
+
+<!-- Datos del paciente en documentos impresos -->
+<table th:fragment="pacienteDoc(p)" class="sinborde" style="margin-bottom:6px">
+    <tr>
+        <td><b>Paciente:</b> <span th:text="${p.nombreCompleto()}"></span></td>
+        <td><b>Documento:</b> <span th:text="${p.documentoTexto()}"></span></td>
+        <td><b>Historia:</b> <span th:text="${p.numeroHistoria}"></span></td>
+    </tr>
+    <tr>
+        <td><b>Edad:</b> <span th:text="${p.edadTexto()}"></span> · <span th:text="${p.sexoTexto()}"></span></td>
+        <td><b>EPS:</b> <span th:text="${p.epsNombre != null ? p.epsNombre : 'Particular'}"></span></td>
+        <td><b>Alergias:</b> <span th:text="${p.alergiasTexto()}"></span></td>
+    </tr>
+</table>
+
+
+<!-- Silueta humana (200 x 420) usada por el mapa corporal del dolor -->
+<g th:fragment="silueta(posterior)" class="cuerpo">
+    <ellipse cx="100" cy="36" rx="22" ry="27"/>
+    <rect x="89" y="56" width="22" height="30" rx="9"/>
+    <path d="M56 100 Q58 84 80 81 L120 81 Q142 84 144 100 L147 124 Q141 160 137 188 L135 214 L65 214 L63 188 Q59 160 53 124 Z"/>
+    <rect x="38" y="90" width="21" height="86" rx="10.5" transform="rotate(11 48 90)"/>
+    <rect x="141" y="90" width="21" height="86" rx="10.5" transform="rotate(-11 152 90)"/>
+    <rect x="27" y="168" width="18" height="72" rx="9" transform="rotate(6 36 168)"/>
+    <rect x="155" y="168" width="18" height="72" rx="9" transform="rotate(-6 164 168)"/>
+    <ellipse cx="32" cy="247" rx="9" ry="13"/>
+    <ellipse cx="168" cy="247" rx="9" ry="13"/>
+    <rect x="63" y="186" width="74" height="54" rx="22"/>
+    <rect x="68" y="214" width="32" height="104" rx="16"/>
+    <rect x="100" y="214" width="32" height="104" rx="16"/>
+    <rect x="72" y="298" width="25" height="98" rx="12.5"/>
+    <rect x="103" y="298" width="25" height="98" rx="12.5"/>
+    <ellipse cx="82" cy="402" rx="14" ry="7"/>
+    <ellipse cx="118" cy="402" rx="14" ry="7"/>
+    <g class="detalle" th:if="${!posterior}">
+        <path d="M86 110 Q100 116 114 110" fill="none"/>
+        <circle cx="100" cy="178" r="2.2"/>
+        <path d="M100 214 L100 236" fill="none"/>
+    </g>
+    <g class="detalle" th:if="${posterior}">
+        <path d="M100 86 L100 206" fill="none" stroke-dasharray="3 5"/>
+        <path d="M76 104 Q84 124 92 112" fill="none"/>
+        <path d="M124 104 Q116 124 108 112" fill="none"/>
+        <path d="M100 214 L100 238" fill="none"/>
+    </g>
+</g>
+
+<!-- Mapa corporal del dolor: figura anterior y posterior, registro y seguimiento -->
+<section th:fragment="mapaDolor(accion, resolver)" class="panel mapa-dolor" id="mapa-dolor">
+    <div class="cab"><i class="bi bi-person-arms-up"></i> Mapa corporal del dolor
+        <span class="der">
+            <span class="chip rojo" th:if="${!#lists.isEmpty(dolores)}" th:text="${#lists.size(dolores) + ' dolor(es) activo(s)'}"></span>
+            <span class="chip verde" th:if="${#lists.isEmpty(dolores)}"><i class="bi bi-check2"></i> Sin dolor registrado</span>
+        </span>
+    </div>
+    <div class="cuerpo">
+        <div class="mapa-grid">
+            <div class="mapa-figuras">
+                <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="gradCuerpo" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#e6f6f8"/><stop offset="1" stop-color="#cdeaf0"/>
+                        </linearGradient>
+                        <radialGradient id="gradSuelo" cx=".5" cy=".5" r=".5">
+                            <stop offset="0" stop-color="#5eead4" stop-opacity=".55"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+                <figure th:each="v : ${ {'ANTERIOR', 'POSTERIOR'} }" class="figura">
+                    <svg viewBox="0 0 200 430" role="img" th:attr="aria-label=${'Vista ' + #strings.toLowerCase(v)}">
+                        <ellipse cx="100" cy="410" rx="62" ry="12" fill="url(#gradSuelo)"/>
+                        <ellipse cx="100" cy="410" rx="56" ry="9" class="anillo"/>
+                        <g th:replace="~{fragmentos :: silueta(${v == 'POSTERIOR'})}"></g>
+                        <circle th:each="z : ${zonas}" th:if="${z.vista == v}" class="zona"
+                                th:attr="cx=${z.x},cy=${z.y},r=${z.r},data-zona=${z.codigo}"><title th:text="${z.nombre}">zona</title></circle>
+                        <g th:each="d : ${dolores}" th:if="${d.vista == v}" class="marca" th:classappend="${d.nivel()}"
+                           th:attr="transform=${'translate(' + d.x + ' ' + d.y + ')'}">
+                            <title th:text="${d.zonaNombre + ' · EVA ' + d.intensidad + '/10 · ' + (d.tipo != null ? d.tipo : '')}">dolor</title>
+                            <circle class="onda" r="8"/>
+                            <circle class="onda dos" r="8"/>
+                            <circle class="nucleo" r="8.5"/>
+                            <text y="3.6" text-anchor="middle" th:text="${d.intensidad}">5</text>
+                        </g>
+                    </svg>
+                    <figcaption>
+                        <span th:text="${v == 'ANTERIOR' ? 'D' : 'I'}">D</span>
+                        <b th:text="${v == 'ANTERIOR' ? 'Vista anterior' : 'Vista posterior'}">Vista</b>
+                        <span th:text="${v == 'ANTERIOR' ? 'I' : 'D'}">I</span>
+                    </figcaption>
+                </figure>
+                <div class="leyenda-dolor">
+                    <span><i class="leve"></i>Leve 1–3</span><span><i class="moderado"></i>Moderado 4–6</span><span><i class="severo"></i>Severo 7–10</span>
+                </div>
+            </div>
+
+            <div class="mapa-lado">
+                <div class="dolor-lista" th:if="${!#lists.isEmpty(dolores)}">
+                    <div class="dolor-item" th:each="d : ${dolores}" th:classappend="${d.nivel()}">
+                        <div class="dolor-eva" th:text="${d.intensidad}">7</div>
+                        <div class="dolor-info">
+                            <b th:text="${d.zonaNombre}">Zona</b>
+                            <span th:text="${(d.tipo != null ? d.tipo : 'Dolor') + (d.inicio != null ? ' · ' + d.inicio : '')}">tipo</span>
+                            <small th:if="${d.descripcion != null}" th:text="${d.descripcion}"></small>
+                            <small class="quien" th:text="${#temporals.format(d.fecha, 'dd/MM HH:mm') + ' · ' + d.registradoPor}"></small>
+                        </div>
+                        <form th:action="@{${resolver + d.id + '/resolver'}}" method="post" data-confirmar="¿Marcar este dolor como resuelto?">
+                            <button class="btn chico" type="submit" title="Marcar como resuelto"><i class="bi bi-check2-circle"></i></button>
+                        </form>
+                    </div>
+                </div>
+
+                <form class="dolor-form" th:action="@{${accion}}" method="post" autocomplete="off">
+                    <div class="etiqueta-form"><i class="bi bi-hand-index"></i> Toque la zona en la figura o elíjala en la lista</div>
+                    <div class="campos c2">
+                        <div class="campo todo"><label>Zona del dolor <span class="req">*</span></label>
+                            <select name="zona" required class="selector-zona">
+                                <option value="">Seleccione…</option>
+                                <optgroup label="Vista anterior"><option th:each="z : ${zonas}" th:if="${z.vista == 'ANTERIOR'}" th:value="${z.codigo}" th:text="${z.nombre}"></option></optgroup>
+                                <optgroup label="Vista posterior"><option th:each="z : ${zonas}" th:if="${z.vista == 'POSTERIOR'}" th:value="${z.codigo}" th:text="${z.nombre}"></option></optgroup>
+                            </select>
+                        </div>
+                        <div class="campo todo"><label>Intensidad (EVA) <b class="eva-valor">5</b>/10</label>
+                            <input type="range" name="intensidad" min="1" max="10" value="5" class="eva-rango">
+                            <div class="eva-escala"><span>Leve</span><span>Moderado</span><span>Severo</span></div>
+                        </div>
+                        <div class="campo"><label>Tipo</label>
+                            <select name="tipo"><option th:each="t : ${tiposDolor}" th:text="${t}"></option></select></div>
+                        <div class="campo"><label>Inicio</label><input type="text" name="inicio" placeholder="Ej: hace 2 días"></div>
+                        <div class="campo todo"><label>Descripción</label><input type="text" name="descripcion" placeholder="Irradiación, qué lo empeora o alivia…"></div>
+                    </div>
+                    <button class="btn primario" type="submit" style="margin-top:12px;width:100%"><i class="bi bi-geo-alt"></i> Registrar dolor</button>
+                </form>
+
+                <details class="dolor-historial" th:if="${#lists.size(doloresHist) > #lists.size(dolores)}">
+                    <summary>Dolores resueltos</summary>
+                    <ul>
+                        <li th:each="d : ${doloresHist}" th:if="${!d.activo}">
+                            <b th:text="${d.zonaNombre}"></b> · EVA <span th:text="${d.intensidad}"></span>
+                            <span class="sub" th:text="${' · resuelto ' + #temporals.format(d.resueltoEn, 'dd/MM HH:mm') + ' por ' + d.resueltoPor}"></span>
+                        </li>
+                    </ul>
+                </details>
+            </div>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>

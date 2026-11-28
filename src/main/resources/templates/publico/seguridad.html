@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Seguridad · Clínica Santa Helena</title>
+    <meta name="description" content="HIS / ERP clínico de la Clínica Santa Helena IPS: admisiones, urgencias, historia clínica electrónica, laboratorio, farmacia, facturación y hospitalización en una sola plataforma.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/landing.css}">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div th:replace="~{landing :: nav}"></div>
+
+<section class="pag-cab">
+    <div class="hero-fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span><div class="rejilla"></div></div>
+    <div class="contenedor pag-cab-in">
+        <a class="volver rv" th:href="@{/bienvenida}"><i class="bi bi-arrow-left"></i> Volver al inicio</a>
+        <span class="eyebrow rv d1"><i class="bi bi-shield-lock"></i> Seguridad y normativa</span>
+        <h1 class="rv d2">Información clínica <span class="grad">protegida de verdad</span></h1>
+        <p class="rv d3">Una historia clínica es un documento legal. Por eso el sistema no deja borrar, ni editar lo firmado, ni entrar sin dejar rastro.</p>
+    </div>
+</section>
+
+<!-- ============================================================ SEGURIDAD -->
+<section class="seccion contenedor seg sin-top" id="seguridad">
+    <div class="seg-txt rv">
+        <h2>Cómo <span class="grad">protegemos</span> la información</h2>
+        <ul class="seg-lista">
+            <li><i class="bi bi-shield-lock-fill"></i><div><b>Acceso por rol y segundo factor</b><span>Contraseñas cifradas con BCrypt, bloqueo tras 5 intentos y código TOTP.</span></div></li>
+            <li><i class="bi bi-pen-fill"></i><div><b>Registros firmados e inalterables</b><span>Cada nota lleva una huella SHA-256; solo se corrige con notas aclaratorias.</span></div></li>
+            <li><i class="bi bi-eye-fill"></i><div><b>Bitácora de auditoría</b><span>Quién abrió qué historia, cuándo y desde dónde. Nadie la puede borrar.</span></div></li>
+            <li><i class="bi bi-hourglass-split"></i><div><b>Sesión que se cierra sola</b><span>A los 15 minutos de inactividad, para equipos compartidos.</span></div></li>
+        </ul>
+    </div>
+    <div class="terminal rv d2" aria-hidden="true">
+        <div class="term-cab"><i></i><i></i><i></i><span>bitácora de auditoría</span></div>
+        <ul class="term-log" id="log">
+            <li><time>08:02</time><b class="t-ok">LOGIN</b><span>medico · contraseña + TOTP</span></li>
+            <li><time>08:05</time><b class="t-info">CONSULTA_HCE</b><span>HC-000004 · Dr. Suárez</span></li>
+            <li><time>08:11</time><b class="t-warn">ALERTA_ALERGIA</b><span>Penicilina · fórmula bloqueada</span></li>
+            <li><time>08:19</time><b class="t-ok">ATENCION_FIRMADA</b><span>sha256 · 9f3c…a71e</span></li>
+            <li><time>08:26</time><b class="t-info">DISPENSACION</b><span>Lote AC2405 · FEFO</span></li>
+            <li><time>08:31</time><b class="t-err">ACCESO_DENEGADO</b><span>facturacion → /hce</span></li>
+            <li><time>08:40</time><b class="t-ok">FACTURA_EMITIDA</b><span>CUFE generado</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="seccion contenedor">
+    <div class="sec-cab rv">
+        <span class="etiqueta">Normativa colombiana</span>
+        <h2>Diseñado sobre <span class="grad">las reglas del sector</span></h2>
+        <p>Las funciones del sistema siguen la regulación que aplica a una IPS en Colombia.</p>
+    </div>
+    <div class="normas">
+        <article class="norma rv"><span class="ico-caja c3"><i class="bi bi-journal-medical"></i></span><h4>Resolución 1995 de 1999</h4><p>Historia clínica: registros completos, firmados, sin borrados y con trazabilidad.</p></article>
+        <article class="norma rv d1"><span class="ico-caja c1"><i class="bi bi-person-lock"></i></span><h4>Ley 1581 de 2012</h4><p>Protección de datos personales: autorización del paciente y acceso mínimo por rol.</p></article>
+        <article class="norma rv d2"><span class="ico-caja c2"><i class="bi bi-activity"></i></span><h4>Resolución 5596 de 2015</h4><p>Triaje en urgencias: 5 niveles de clasificación con tiempos máximos de atención.</p></article>
+        <article class="norma rv"><span class="ico-caja c6"><i class="bi bi-receipt"></i></span><h4>Factura electrónica</h4><p>Factura con CUFE según el modelo de la DIAN (simulada en esta versión).</p></article>
+        <article class="norma rv d1"><span class="ico-caja c4"><i class="bi bi-filetype-json"></i></span><h4>RIPS</h4><p>Registros individuales de prestación de servicios generados en JSON.</p></article>
+        <article class="norma rv d2"><span class="ico-caja c5"><i class="bi bi-capsule"></i></span><h4>CUM del INVIMA</h4><p>Medicamentos identificados con su código único oficial y registro sanitario vigente.</p></article>
+    </div>
+</section>
+
+<section class="contenedor">
+    <div class="cta rv">
+        <div class="cta-fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span></div>
+        <div class="cta-txt"><h2>Véalo funcionando</h2><p>Entre con cualquiera de los usuarios de prueba y recorra el sistema.</p></div>
+        <div class="cta-btns"><a class="btn btn-blanco btn-lg" th:href="@{/login}"><span>Entrar al sistema</span><i class="bi bi-arrow-right"></i></a></div>
+    </div>
+</section>
+
+<div th:replace="~{landing :: pie}"></div>
+<script th:src="@{/js/landing.js}"></script>
+</body>
+</html>

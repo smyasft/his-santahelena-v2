@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org" th:replace="~{layout :: pagina('Reprogramar cita', ~{::main})}">
+<body>
+<main>
+    <div class="titulo-pagina">
+        <h1>Reprogramar cita</h1>
+        <div class="acciones"><a class="btn" th:href="@{${volver}}"><i class="bi bi-arrow-left"></i> Volver</a></div>
+    </div>
+    <div class="grid g-7-5">
+        <div class="panel">
+            <div class="cab"><i class="bi bi-arrow-repeat"></i> Escoja la nueva hora</div>
+            <div class="cuerpo">
+                <form th:action="@{${accion}}" method="get">
+                    <div class="campos c2">
+                        <div class="campo"><label>Fecha</label><input type="date" name="fecha" th:value="${fecha}" th:min="${hoy}" required></div>
+                        <div class="campo" style="justify-content:flex-end"><button class="btn" type="submit"><i class="bi bi-search"></i> Ver horarios</button></div>
+                    </div>
+                    <p class="ayuda" th:text="${'Atiende: ' + agenda.diasTexto()}"></p>
+                </form>
+                <form th:if="${!#lists.isEmpty(franjas)}" th:action="@{${accion}}" method="post" style="margin-top:14px">
+                    <div class="etiqueta" style="margin-bottom:6px" th:text="${'Horarios libres del ' + #temporals.format(fecha, 'dd/MM/yyyy')}"></div>
+                    <div style="display:flex;flex-wrap:wrap;gap:6px">
+                        <button class="btn" type="submit" name="fechaHora" th:each="t : ${franjas}" th:value="${t}" th:text="${#temporals.format(t, 'HH:mm')}"
+                                th:attr="data-confirmar=${'¿Mover la cita al ' + #temporals.format(t, 'dd/MM/yyyy') + ' a las ' + #temporals.format(t, 'HH:mm') + '?'}"></button>
+                    </div>
+                </form>
+                <div class="aviso alerta" th:if="${#lists.isEmpty(franjas)}" style="margin-top:14px"><i class="bi bi-calendar-x"></i><div>No hay horarios libres ese día. Pruebe otra fecha.</div></div>
+            </div>
+        </div>
+        <div class="panel">
+            <div class="cab"><i class="bi bi-calendar-event"></i> Cita actual</div>
+            <div class="cuerpo">
+                <div class="perfil-datos" style="font-size:13.5px">
+                    <div><span>Paciente</span><b th:text="${cita.pacienteNombre}"></b></div>
+                    <div><span>Fecha y hora</span><b th:text="${#temporals.format(cita.fechaHora, 'dd/MM/yyyy · HH:mm')}"></b></div>
+                    <div><span>Profesional</span><b th:text="${cita.profesionalNombre}"></b></div>
+                    <div><span>Especialidad</span><b th:text="${cita.especialidad}"></b></div>
+                    <div><span>Lugar</span><b th:text="${cita.sede + ' · ' + cita.consultorio}"></b></div>
+                    <div><span>Tipo</span><b th:text="${cita.tipo}"></b></div>
+                </div>
+                <div class="aviso info" style="margin-top:14px"><i class="bi bi-info-circle"></i>
+                    <div>Al confirmar, la cita pasa a la nueva hora con el mismo profesional y la hora actual queda libre para otro paciente.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Módulos · Clínica Santa Helena</title>
+    <meta name="description" content="HIS / ERP clínico de la Clínica Santa Helena IPS: admisiones, urgencias, historia clínica electrónica, laboratorio, farmacia, facturación y hospitalización en una sola plataforma.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/landing.css}">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<div th:replace="~{landing :: nav}"></div>
+
+<section class="pag-cab">
+    <div class="hero-fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span><div class="rejilla"></div></div>
+    <div class="contenedor pag-cab-in">
+        <a class="volver rv" th:href="@{/bienvenida}"><i class="bi bi-arrow-left"></i> Volver al inicio</a>
+        <span class="eyebrow rv d1"><i class="bi bi-grid-1x2"></i> 10 módulos · 10 roles</span>
+        <h1 class="rv d2">Cada profesional, <span class="grad">su propio espacio</span></h1>
+        <p class="rv d3">Un solo sistema con permisos por rol: nadie ve más de lo que necesita para atender bien.</p>
+    </div>
+</section>
+
+<!-- ============================================================ MÓDULOS (BENTO) -->
+<section class="seccion contenedor sin-top" id="modulos">
+    <div class="bento">
+        <article class="caja grande rv">
+            <div class="caja-txt">
+                <span class="chip"><i class="bi bi-person-arms-up"></i> Historia clínica</span>
+                <h3>Mapa corporal del dolor</h3>
+                <p>El médico y la enfermera marcan sobre la figura dónde le duele al paciente y con qué intensidad. Los puntos laten según la escala EVA.</p>
+            </div>
+            <div class="caja-img"><img th:src="@{/img/landing-mapa.webp}" alt="Mapa corporal del dolor de un paciente" loading="lazy" width="1000" height="816"></div>
+        </article>
+
+        <article class="caja api rv d1">
+            <span class="chip"><i class="bi bi-cloud-download"></i> API datos.gov.co</span>
+            <h3>Catálogo oficial del INVIMA</h3>
+            <p>Farmacia busca medicamentos vigentes en la base pública del Estado y los importa con su CUM real.</p>
+            <div class="busqueda">
+                <div class="bq-campo"><i class="bi bi-search"></i><span class="escribe" data-palabras="acetaminofén|losartán|sulfato ferroso|amoxicilina"></span><span class="cursor"></span></div>
+                <ul class="bq-res">
+                    <li><span class="cum">CUM</span><b>Registro sanitario vigente</b><i class="bi bi-check-circle-fill"></i></li>
+                    <li><span class="cum">ATC</span><b>Grupo farmacológico sugerido</b><i class="bi bi-check-circle-fill"></i></li>
+                    <li><span class="cum">LAB</span><b>Titular y presentación comercial</b><i class="bi bi-check-circle-fill"></i></li>
+                </ul>
+                <div class="api-pie"><span><i class="bi bi-lightning-charge-fill"></i> Consulta en vivo</span><span><i class="bi bi-shield-check"></i> Sin digitar a mano</span></div>
+            </div>
+        </article>
+
+        <article class="caja rv">
+            <span class="ico-caja c1"><i class="bi bi-person-vcard"></i></span>
+            <h4>Admisiones y citas</h4>
+            <p>Registro del paciente, validación de derechos con la EPS y agenda por profesional.</p>
+        </article>
+        <article class="caja rv d1">
+            <span class="ico-caja c2"><i class="bi bi-activity"></i></span>
+            <h4>Triaje y enfermería</h4>
+            <p>Signos vitales con alertas automáticas y cola de urgencias por nivel I a V.</p>
+        </article>
+        <article class="caja rv d2">
+            <span class="ico-caja c3"><i class="bi bi-journal-medical"></i></span>
+            <h4>Historia clínica</h4>
+            <p>Diagnósticos CIE-10, fórmulas con alertas de alergias y firma inalterable.</p>
+        </article>
+        <article class="caja rv d3">
+            <span class="ico-caja c4"><i class="bi bi-eyedropper"></i></span>
+            <h4>Laboratorio</h4>
+            <p>Etiqueta con código de barras, valores críticos y resultados validados en el portal.</p>
+        </article>
+        <article class="caja rv">
+            <span class="ico-caja c5"><i class="bi bi-capsule-pill"></i></span>
+            <h4>Farmacia</h4>
+            <p>Dispensación por lote y vencimiento, kárdex y alertas de stock mínimo.</p>
+        </article>
+        <article class="caja rv d1">
+            <span class="ico-caja c6"><i class="bi bi-receipt"></i></span>
+            <h4>Facturación</h4>
+            <p>Cargos automáticos, convenios por EPS, factura con CUFE, RIPS y paz y salvo.</p>
+        </article>
+        <article class="caja rv d2">
+            <span class="ico-caja c7"><i class="bi bi-grid-3x3-gap"></i></span>
+            <h4>Camas</h4>
+            <p>Mapa en vivo, asignación compatible por sexo y aislamiento, traslados y egresos.</p>
+        </article>
+        <article class="caja rv d3">
+            <span class="ico-caja c8"><i class="bi bi-phone"></i></span>
+            <h4>Portal del paciente</h4>
+            <p>Citas, resultados y fórmulas desde el celular, con cuenta propia.</p>
+        </article>
+    </div>
+</section>
+
+<section class="contenedor">
+    <div class="cta rv">
+        <div class="cta-fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span></div>
+        <div class="cta-txt"><h2>Véalo funcionando</h2><p>Entre con cualquiera de los usuarios de prueba y recorra el sistema.</p></div>
+        <div class="cta-btns"><a class="btn btn-blanco btn-lg" th:href="@{/login}"><span>Entrar al sistema</span><i class="bi bi-arrow-right"></i></a></div>
+    </div>
+</section>
+
+<div th:replace="~{landing :: pie}"></div>
+<script th:src="@{/js/landing.js}"></script>
+</body>
+</html>

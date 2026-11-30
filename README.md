@@ -1,5 +1,8 @@
 # HIS Clínica Santa Helena
 
+<img width="1440" height="900" alt="image" src="https://github.com/user-attachments/assets/fa82d39c-3435-4ca4-9b90-cfb2de31e697" />
+
+
 Sistema de Información Hospitalaria (HIS) académico con los **10 roles** del SRS: administrador, recepción/admisiones, paciente, enfermería, médico general, especialista, laboratorio, farmacia, facturación y gestor de camas.
 
 - **Backend:** Java 17 · Spring Boot 3.3 · Spring Security · Spring Data MongoDB
@@ -61,6 +64,9 @@ Esto levanta MongoDB 7 en el puerto 27017 con un volumen persistente (`his-mongo
 Si no defines `MONGODB_URI`, la aplicación usa `mongodb://localhost:27017/his_santahelena` (archivo `src/main/resources/application.properties`).
 
 ---
+
+<img width="1460" height="1223" alt="image" src="https://github.com/user-attachments/assets/b89f8e05-3763-40da-9f7b-6bc949afb4bc" />
+
 
 ## 3. Ejecutar
 

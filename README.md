@@ -177,20 +177,7 @@ Colecciones principales en MongoDB: `usuarios`, `permisos`, `pacientes`, `citas`
 
 ---
 
-## 9. Publicar en internet (Render)
-
-El proyecto trae un `Dockerfile`, así que Render lo compila y lo ejecuta sin instalar nada más. **Vercel no sirve** para este proyecto: solo ejecuta funciones cortas (JavaScript, Python, Go…), no un servidor Java que queda encendido como Spring Boot.
-
-1. Sube el proyecto a GitHub.
-2. En <https://render.com> entra con tu cuenta de GitHub → **New → Web Service** → elige el repositorio.
-3. **Language / Runtime:** Docker. **Instance type:** Free.
-4. En **Environment Variables** agrega `MONGODB_URI` con la cadena de Atlas (la misma que usas en IntelliJ).
-5. En Atlas, **Network Access** debe tener `0.0.0.0/0`, porque Render no tiene una IP fija.
-6. **Create Web Service.** La primera compilación tarda unos 5–10 minutos; al terminar, Render te da una URL `https://...onrender.com`.
-
-En el plan gratuito el servicio "se duerme" tras 15 minutos sin visitas y la primera visita después tarda unos 50 segundos en responder. Ábrelo unos minutos antes de la sustentación.
-
-## 10. Problemas frecuentes
+## 9. Problemas frecuentes
 
 | Síntoma | Solución |
 |---|---|
